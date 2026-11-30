@@ -256,3 +256,47 @@ details[open] summary::after { content: " －"; }
 details p { font-size: 15px; }
 .watch { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .group-title { margin: 70px 0 8px; }
+
+/* ---------- comparison table ---------- */
+.table-wrap { overflow-x: auto; margin-top: 40px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 820px; }
+.compare th, .compare td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.compare thead th { background: var(--navy); color: #fff; font-size: 13px; letter-spacing: .03em; }
+.compare tbody th { color: var(--navy); font-weight: 600; width: 15%; }
+.compare .mv { background: #eef0fb; color: var(--navy); font-weight: 500; }
+.compare thead .mv { background: #2b33a3; color: #fff; }
+.compare tr:last-child td, .compare tr:last-child th { border-bottom: 0; }
+.tag-s { font-size: 11px; color: var(--muted); font-weight: 600; }
+.note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+/* ---------- equation box ---------- */
+.eq {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 24px; font-family: "Cambria Math", Georgia, serif; font-size: 19px; color: var(--navy);
+  text-align: center; margin: 22px 0;
+}
+.example { border-left: 4px solid var(--amber); background: #fffaf2; padding: 16px 20px; border-radius: 0 12px 12px 0; font-size: 15px; }
+
+/* ---------- numbered steps ---------- */
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid var(--navy); color: var(--navy); font-weight: 700; display: grid; place-content: center; font-size: 14px;
+}
+
+/* ---------- iteration cards ---------- */
+.version { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.card.current { border: 2px solid var(--navy); }
+.card ul { padding-left: 20px; margin: 14px 0 0; font-size: 16px; }
+.card li { margin-bottom: 6px; }
+
+/* ---------- measurement list ---------- */
+.measure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.measure div { background: var(--tint); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-align: center; }
+.measure b { display: block; font-family: var(--serif); font-size: 30px; color: var(--navy); }
+.measure span { font-size: 13px; color: var(--muted); }
+.photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.photo img { width: 100%; }
+.photo figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); background: #fff; }
+@media (max-width: 900px) { .measure { grid-template-columns: 1fr; } }

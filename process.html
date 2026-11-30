@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design Process — Movara</title>
+  <meta name="description" content="How interviews became requirements, and requirements became the Movara concept: product comparison, requirements, CAD process, and design iteration.">
   <meta name="description" content="How the Movara project began, why it was pursued, and the seven stakeholder interviews that shaped the design.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,17 +28,222 @@
   </div>
 </nav>
 
+<!-- ============ PAGE HEADER ============ -->
 <header class="page-head">
   <div class="wrap">
     <p class="eyebrow">Page 03 — Design Process</p>
-    <h1>Design Process</h1>
+    <h1>From Interviews to a Working Concept</h1>
     <p class="lead">How interviews became requirements, and requirements became a concept.</p>
   </div>
 </header>
 
+<!-- ============ PRODUCT COMPARISON ============ -->
+<section id="compare">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Existing Product Comparison</p>
+      <h2>How Movara Compares to Existing Products</h2>
+      <hr class="rule">
+      <p class="lead">Reviewed November 2026 from manufacturer and retailer listings. Among the products I reviewed, none combined rotation, sliding transfer, and travel along the tub with passive assistance for sitting and standing.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th></th><th>Standard transfer bench</th><th>Swivel-slide bench</th><th>Powered bath lift</th><th class="mv">Movara</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Lateral transfer</th><td>User slides across a fixed seat</td><td>Seat slides across (Journey’s Gentle Slide; Eagle swivels and slides)</td><td>Varies by model; the Aquatec’s seat lays flat at the tub top for lateral transfers</td><td class="mv">Seat slides across the frame <span class="tag-s">(CAD)</span></td></tr>
+          <tr><th>Seat rotation</th><td>None</td><td>360° swivel, locks in four positions</td><td>Not built in; swivel transfer aid sold separately</td><td class="mv">360° mechanism, 180° usable <span class="tag-s">(CAD)</span></td></tr>
+          <tr><th>Seat height</th><td>Manual leg adjustment, set before sitting</td><td>Manual leg adjustment, 16 to 23 in on the Maddak</td><td>Motorized: lowers to 2.3 in and raises to 18.8 in on the Bellavita</td><td class="mv">Seat 65–87 cm (26–34 in); air spring and damper move the seat while seated <span class="tag-s">(CAD)</span></td></tr>
+          <tr><th>Control of descent</th><td>None; user controls their own</td><td>None</td><td>Motor controls it; user is passive</td><td class="mv">Passive spring and damper; user stays involved <span class="tag-s">(CAD)</span></td></tr>
+          <tr><th>Travel along the tub</th><td>None in models reviewed</td><td>None in models reviewed</td><td>None in models reviewed</td><td class="mv">Rails along the tub length <span class="tag-s">(CAD)</span></td></tr>
+          <tr><th>Power</th><td>None</td><td>None</td><td>Battery</td><td class="mv">None (passive)</td></tr>
+          <tr><th>Attachment</th><td>Legs on the floor, spans the rim</td><td>Same</td><td>Suction cups; smooth surfaces only, not textured surfaces</td><td class="mv">Non-slip feet; frame straddles the tub wall <span class="tag-s">(CAD)</span></td></tr>
+          <tr><th>Capacity / price</th><td>300–400 lb (up to 500 lb heavy-duty); about $52 to $104</td><td>300 lb at $299.95; 350 lb at $225</td><td>300 lb; about $436 to $688</td><td class="mv">Target ≥ 300 lb <span class="tag-s">(proposed)</span>; concept only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">Powered lifts move the user automatically. Movara’s passive spring and damper keep the user involved in the movement, which my interviews showed users want. It also needs no battery near water.</p>
+    <p class="note">Products reviewed: Drive Medical and Medline standard benches; Journey SoftSecure, Eagle Health 77762 and Maddak swivel-slide benches; Drive Bellavita and Aquatec bath lifts. Prices and specifications come from retailer listings in November 2026 and will change. Full sources are on the <a href="works-cited.html">Works Cited</a> page.</p>
+  </div>
+</section>
+
+<!-- ============ REQUIREMENTS ============ -->
+<section class="tint">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Design Requirements</p>
+      <h2>What Movara Had to Do</h2>
+      <hr class="rule">
+      <p class="lead">Based on background research and interviews with engineers, physiotherapists, care-home residents, and a caregiver, a structured set of functional, ergonomic, safety, and usability requirements was established to guide the design.</p>
+    </div>
+    <div class="grid-2" style="margin-top:50px">
+      <article class="card"><h3>Functional</h3><ul>
+        <li>Must enable lateral transfer from outside the tub to inside</li>
+        <li>Must support longitudinal repositioning along the tub</li>
+        <li>Must provide adjustable seat height for varying users and tub rim heights</li>
+        <li>Must allow seated rotation: 360° mechanism, 180° usable</li>
+        <li>Must assist controlled sitting and standing with a passive air spring and damper</li></ul></article>
+      <article class="card"><h3>Ergonomic</h3><ul>
+        <li>Seat surface must be comfortable for prolonged use in a wet environment</li>
+        <li>Controls must be operable with limited hand dexterity</li>
+        <li>Must accommodate users of varying weight and body dimensions</li>
+        <li>Must let the seated user reach the showerhead and taps without standing</li></ul></article>
+      <article class="card"><h3>Safety</h3><ul>
+        <li>Must not tip or shift under the maximum design load</li>
+        <li>All moving parts must include mechanical travel limits</li>
+        <li>Materials must be corrosion-resistant and non-slip in wet conditions</li>
+        <li>Must prevent unexpected movement of the seat, rails, and elevation</li></ul></article>
+      <article class="card"><h3>Usability and Accessibility</h3><ul>
+        <li>Must be installable without permanent bathroom modifications</li>
+        <li>Should be adjustable by the user or a single caregiver</li>
+        <li>Must be compatible with standard North American bathtub dimensions</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEASURING A REAL TUB ============ -->
 <section>
-  <div class="wrap center">
-    <p class="lead">This page is being built and will be published soon.</p>
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Designing for a Real Tub</p>
+      <h2>Measuring the Space</h2>
+      <hr class="rule">
+      <p>Movara is designed for a standard alcove tub, which typically measures 60 by 30 inches (152 by 76 cm) and stands 14 to 16 inches tall. To check the design against a real bathroom, I measured my family’s tub by hand.</p>
+      <div class="measure">
+        <div><b>38 cm</b><span>Rim height</span></div>
+        <div><b>61 cm</b><span>Inside width, wall to wall</span></div>
+        <div><b>156 cm</b><span>Length</span></div>
+      </div>
+      <p class="note">Hand measurements, accurate to about a centimetre.</p>
+      <p>Smaller tubs and stand-up showers are outside the scope of this version. The lateral transfer needs a tub rim to cross, and travel along the tub needs length. Ken’s roughly 3 by 3 foot walk-in shower is a good example of a space this version doesn’t cover.</p>
+    </div>
+    <figure class="photo">
+      <img src="assets/photos/measure-2.jpg" alt="Neel measuring the rim height of his family's bathtub with a tape measure">
+      <figcaption>Measuring the rim height of my family’s tub.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ IDEATION ============ -->
+<section class="tint">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Ideation</p>
+      <h2>Generating and Narrowing Ideas</h2>
+      <hr class="rule">
+      <p>I used a morphological chart to list options for each function (how to transfer, how to travel along the tub, how to control height, how to hold the frame in place) and eliminate weak combinations. I then sketched the key parts on paper and digital whiteboards before moving to CAD.</p>
+      <p>The hardest problem was moving the user along the length of the tub. Permanent installation in a wet, tiled space would be expensive and hard to remove, so I settled on a free-standing rail system with high-friction, non-slip feet that runs parallel to the tub.</p>
+    </div>
+    <figure class="photo">
+      <img src="assets/photos/rough-sketch.jpg" alt="Hand-drawn angled view of the MASSS: a frame straddling the bathtub wall, with one rail inside the tub and one on the bathroom floor">
+      <figcaption>My final rough sketch before CAD: the frame straddles the tub wall, with one rail in the tub and one on the bathroom floor. Not drawn to scale.</figcaption>
+    </figure>
+  </div>
+
+  <!-- MORPHOLOGICAL CHART (recreated) -->
+  <div class="wrap" style="margin-top:70px">
+    <h3>Morphological Chart</h3>
+    <p class="note" style="margin-top:6px">Recreated from my notes after the original chart was lost. Each row is a function the design had to perform; the highlighted option is the one I chose.</p>
+    <div class="table-wrap" style="margin-top:18px">
+      <table class="compare morph">
+        <thead><tr><th>Function</th><th>Option A</th><th>Option B</th><th>Option C</th><th>Option D</th></tr></thead>
+        <tbody>
+          <tr><th>Get into the tub</th><td>Step over the wall</td><td>Fixed bench; user slides across the seat</td><td class="mv">Seat platform slides across the frame ✓</td><td>Powered lift lowers the user</td></tr>
+          <tr><th>Move along the tub</th><td>Stay in one spot and reach</td><td>Wheels rolling freely on the tub floor</td><td class="mv">Frame travels on rails ✓</td><td>—</td></tr>
+          <tr><th>Control seat height</th><td>Manual legs only</td><td>Electric motor (active)</td><td>Hydraulic damper only</td><td class="mv">Air spring + damper (passive) ✓</td></tr>
+          <tr><th>Turn while seated</th><td>No rotation</td><td>Swivel that locks every 90°</td><td class="mv">360° swivel, 180° usable ✓</td><td>—</td></tr>
+          <tr><th>Hold the frame in place</th><td>Mount into wall studs</td><td>Suction cups</td><td>Braces against both tub walls</td><td class="mv">Non-slip feet; frame straddles the wall ✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW THE CAD WAS BUILT ============ -->
+<section>
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">CAD Modelling</p>
+      <h2>How the CAD Was Built</h2>
+      <hr class="rule">
+      <p>I built the model in Autodesk Fusion with my friend Shafaz, the project’s lead CAD designer, who taught me Fusion and 3D design.</p>
+      <ol class="steps">
+        <li>Rough sketches outlined the frame.</li>
+        <li>We extruded the frame and added adjustable-height legs, a sliding platform for lateral movement, and a rail system at the legs for longitudinal movement.</li>
+        <li>We imported a free chair model for the seat.</li>
+        <li>As-built joints created the four degrees of freedom.</li>
+        <li>We replaced the original suction-cup base with high-friction, non-slip feet, with the frame straddling the tub wall: one rail inside the tub and one on the bathroom floor.</li>
+      </ol>
+    </div>
+    <figure class="media-card">
+      <video src="assets/video/cad-process.mp4" poster="assets/img/cad-process-poster.jpg" controls preload="none" playsinline></video>
+      <figcaption><b>How we designed Movara</b><span>Shafaz and I walk through the CAD process</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ELEVATION ASSIST ============ -->
+<section class="tint">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Key Mechanism</p>
+      <h2>Elevation Assist: Adjustable Air Spring + Damper</h2>
+      <hr class="rule">
+      <p>The seat rides on two off-the-shelf components that work together. An air spring pushes up with a force F<sub>s</sub> that is adjusted to the user’s body weight. A damper resists motion in proportion to speed (F<sub>d</sub> = c·v), which keeps movement slow and smooth. Both are passive, so there is no motor or battery near water.</p>
+      <p><b>Sitting down.</b> The empty seat rests at its top height. As the user lowers their weight W onto it, the air spring carries part of the load and the damper controls the rest, so the seat settles at a steady speed instead of dropping.</p>
+      <p><b>Standing up.</b> As the user shifts forward off the seat, the air spring pushes the seat up with force F<sub>s</sub>. This replaces part of the effort the quadriceps and hips would otherwise provide.</p>
+    </div>
+    <div>
+      <div class="eq">W − F<sub>s</sub> = c·v &nbsp;&nbsp;⇒&nbsp;&nbsp; v = (W − F<sub>s</sub>) / c</div>
+      <p><b>Why it is adjustable.</b> Descent speed depends on W − F<sub>s</sub>. With a fixed spring, a light user would barely lower the seat and a heavy user would sink quickly. Setting the air pressure to the user’s weight keeps W − F<sub>s</sub>, and so descent speed, in a safe range for everyone.</p>
+      <p class="example"><b>Illustrative example, not tested:</b> a 75 kg user has W ≈ 735 N. If F<sub>s</sub> is set to 40% of body weight (≈ 294 N), the spring supplies 294 N of lift assist and the damper controls the remaining 441 N.</p>
+      <p>What a physical prototype would test: the best F<sub>s</sub> fraction (enough to help standing without feeling like it pushes the user off), the spring stroke, and the damper rate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN ITERATION ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Design Iteration</p>
+      <h2>Securing the Frame: Three Versions</h2>
+      <hr class="rule">
+      <p class="lead">Holding a moving frame in place on a wet tub floor was the problem I revised most.</p>
+    </div>
+    <div class="grid-3" style="margin-top:50px">
+      <article class="card">
+        <span class="version">Version 1</span><h3>Suction Cups</h3>
+        <p>Suction only holds on smooth, clean, non-porous surfaces, and many tubs have textured anti-slip floors. A support that can slowly lose grip is the wrong choice for a safety device, so I dropped it.</p>
+      </article>
+      <article class="card">
+        <span class="version">Version 2</span><h3>Adjustable-Width Braces</h3>
+        <p>Telescoping braces pressed against both tub walls. But for the lateral transfer, one rail must sit outside the tub so the user can sit down before being carried over the wall, so a brace spanning both tub walls could not work with that layout.</p>
+      </article>
+      <article class="card current">
+        <span class="version">Version 3 · Current</span><h3>Straddling Frame on Non-Slip Feet</h3>
+        <p>The frame straddles the tub wall, with one rail inside the tub and one on the bathroom floor. High-friction, non-slip feet carry the load. Friction force is F = μN, and N includes the user’s weight, so the feet grip harder when someone is sitting.</p>
+      </article>
+    </div>
+    <p class="callout"><b>Still to validate:</b> the friction check is the most important open question. The required friction coefficient (μ ≥ horizontal push-off force ÷ N) has to be met on both surfaces, the tub floor under the inner rail and a possibly wet bathroom floor under the outer one. This is worked through on the <a href="analysis.html">Engineering Analysis</a> page.</p>
+  </div>
+</section>
+
+<!-- ============ DESIGN DECISIONS ============ -->
+<section class="tint">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Design Decisions</p>
+      <h2>What I Chose, and Why</h2>
+      <hr class="rule">
+    </div>
+    <div class="grid-3" style="margin-top:50px">
+      <article class="card"><h3>Passive, Not Powered</h3><p>Both engineers asked me to choose between passive and active assist early. A passive air spring and damper keep the user involved in the movement, need no battery near water, and follow Salil’s advice to build on proven components.</p></article>
+      <article class="card"><h3>Default-Locked Rail Brake <span class="pill amber">Planned</span></h3><p>A spring-loaded pin in detents holds the frame and releases only while the user squeezes a hand lever, re-locking the moment they let go. This answers Barry’s wheelchair-brake incident, and both engineers called a lock non-negotiable. The elevation system gets the same lock, and a 90° rotation lock is planned.</p></article>
+      <article class="card"><h3>No Drilling, No Footrest</h3><p>Instead of the wall-stud mounting the engineers suggested, the frame stands on its own, so it installs without drilling into tile and can be removed. I left out the footrest to keep the design compact.</p></article>
+    </div>
   </div>
 </section>
 
