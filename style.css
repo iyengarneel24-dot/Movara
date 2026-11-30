@@ -300,3 +300,13 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 .photo img { width: 100%; }
 .photo figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); background: #fff; }
 @media (max-width: 900px) { .measure { grid-template-columns: 1fr; } }
+
+/* ---------- works cited ---------- */
+.refs { list-style: none; padding: 0; margin: 0; }
+.refs li { padding: 16px 0 16px 36px; text-indent: -36px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.refs a { word-break: break-all; }
+.refs-group { margin: 56px 0 10px; }
+
+/* ---------- reflection lists ---------- */
+.check li::before { content: "✓"; color: var(--green); }
+.closing { font-family: var(--serif); font-size: 22px; color: #fff; font-style: italic; margin-top: 26px; }
