@@ -82,8 +82,8 @@
       <hr class="rule">
       <p class="lead">A free-body diagram is a simple sketch of an object with an arrow for every force acting on it. Drawing all the forces first makes the calculations much easier to set up.</p>
     </div>
-    <div class="fbd-slot"><!-- FREE-BODY DIAGRAM 1: replace this placeholder with <img src="assets/photos/fbd-1.jpg" alt="..."> -->
-      <div class="placeholder" style="aspect-ratio:4/3"><strong>Free-body diagram 1 (hand-drawn)</strong>The whole device, viewed from the end of the tub: user’s weight, frame weight, sideways push, floor reactions, and friction</div></div>
+    <div class="fbd-slot">
+      <figure class="photo"><img src="assets/photos/fbd-1.jpg" alt="Hand-drawn free-body diagram of the whole Movara device seen from the end of the tub, showing the user’s weight, frame weight, sideways push, floor reactions, friction, and the tipping pivot"><figcaption>Free-Body Diagram 1: Forces on the Whole Device (End View of the Tub)</figcaption></figure></div>
     <article class="calc" id="calc1">
   <span class="version">Calculation 1</span>
   <h3>How the Weight Splits Between the Two Rails</h3>
@@ -140,7 +140,7 @@
   <p class="goal"><b>Goal:</b> Check that the feet grip the floor well enough that the frame won’t skid sideways when the user pushes off to stand up.</p>
   <div class="concept">Friction is the grip between the feet and the floor. The harder something presses down, the more grip it has: a heavy box is harder to slide than an empty one. How grippy two surfaces are is described by one number, the coefficient of friction (μ). We find the smallest μ Movara needs, then compare it with the grip a wet bathroom floor is required to have.</div>
   <h4>What each symbol means</h4>
-  <dl class="vars"><dt>μ</dt><dd>“Mu,” the coefficient of friction: a number for how grippy two surfaces are. Close to 0 is like ice; around 1 is very grippy</dd><dt>μ<sub>req</sub></dt><dd>The smallest μ Movara needs so it doesn’t slide</dd><dt>W<sub>u</sub></dt><dd>A typical user’s weight: 75 kg × 9.81 = 736 N</dd><dt>W<sub>f</sub></dt><dd>The frame’s weight: 196 N</dd><dt>N</dt><dd>The normal force: the total force pressing the feet down onto the floor (N)</dd><dt>H</dt><dd>The sideways push when standing up (N)</dd><dt>DCOF</dt><dd>Dynamic coefficient of friction: a measured μ value. The flooring standard ANSI A326.3 requires floors that get walked on when wet to have a wet DCOF of at least 0.42</dd><dt>SF<sub>f</sub></dt><dd>Friction safety factor: how many times more grip is available than needed</dd></dl>
+  <dl class="vars"><dt>μ</dt><dd>“Mu,” the coefficient of friction: a number for how grippy two surfaces are. Close to 0 is like ice; around 1 is very grippy</dd><dt>μ<sub>s</sub></dt><dd>The smallest μ Movara needs so it doesn’t slide</dd><dt>W<sub>u</sub></dt><dd>A typical user’s weight: 75 kg × 9.81 = 736 N</dd><dt>W<sub>f</sub></dt><dd>The frame’s weight: 196 N</dd><dt>N</dt><dd>The normal force: the total force pressing the feet down onto the floor (N)</dd><dt>H</dt><dd>The sideways push when standing up (N)</dd><dt>μ<sub>d</sub></dt><dd>Dynamic coefficient of friction: a measured μ value. The flooring standard ANSI A326.3 requires floors that get walked on when wet to have a wet DCOF of at least 0.42</dd><dt>SF<sub>f</sub></dt><dd>Friction safety factor: how many times more grip is available than needed</dd></dl>
   <h4>Step by step</h4>
   <div class="algebra-wrap"><table class="algebra">
 <tr><td class="l">N</td><td class="e">=</td><td class="r">W<sub>u</sub> + W<sub>f</sub></td><td class="w">Both the user and the frame press the feet onto the floor, so their weights add.</td></tr>
@@ -150,10 +150,10 @@
 <tr><td class="l"></td><td class="e">=</td><td class="r">0.25 × 736</td><td class="w"></td></tr>
 <tr class="final"><td class="l"></td><td class="e">=</td><td class="r">184 N</td><td class="w"></td></tr>
 <tr><td class="l">H</td><td class="e">=</td><td class="r">μ × N</td><td class="w">At the moment it would start to slide, the push equals the most grip the floor can give.</td></tr>
-<tr><td class="l">μ<sub>req</sub></td><td class="e">=</td><td class="r">H ÷ N</td><td class="w">Divide both sides by N to get μ on its own.</td></tr>
+<tr><td class="l">μ<sub>s</sub></td><td class="e">=</td><td class="r">H ÷ N</td><td class="w">Divide both sides by N to get μ on its own.</td></tr>
 <tr><td class="l"></td><td class="e">=</td><td class="r">184 ÷ 932</td><td class="w">Put in the numbers.</td></tr>
 <tr class="final"><td class="l"></td><td class="e">=</td><td class="r">0.20</td><td class="w">Movara needs a grip of at least 0.20.</td></tr>
-<tr><td class="l">SF<sub>f</sub></td><td class="e">=</td><td class="r">DCOF ÷ μ<sub>req</sub></td><td class="w">Divide the grip a wet floor must have by the grip Movara needs.</td></tr>
+<tr><td class="l">SF<sub>f</sub></td><td class="e">=</td><td class="r">μ<sub>d</sub> ÷ μ<sub>s</sub></td><td class="w">Divide the grip a wet floor must have by the grip Movara needs.</td></tr>
 <tr><td class="l"></td><td class="e">=</td><td class="r">0.42 ÷ 0.20</td><td class="w"></td></tr>
 <tr class="final"><td class="l"></td><td class="e">=</td><td class="r">2.1</td><td class="w">About twice the grip needed.</td></tr>
 </table></div>
@@ -171,8 +171,8 @@
       <hr class="rule">
       <p class="lead">The second diagram zooms in on one crossbar under the seat, the part of the frame that bends the most.</p>
     </div>
-    <div class="fbd-slot"><!-- FREE-BODY DIAGRAM 2: replace this placeholder with <img src="assets/photos/fbd-2.jpg" alt="..."> -->
-      <div class="placeholder" style="aspect-ratio:4/3"><strong>Free-body diagram 2 (hand-drawn)</strong>One crossbar under the seat: the seat load in the middle, the legs pushing up at each end, and the bending moment</div></div>
+    <div class="fbd-slot">
+      <figure class="photo"><img src="assets/photos/fbd-2.jpg" alt="Hand-drawn free-body diagram of one seat crossbar with the 1334 N seat load at the middle, 667 N leg reactions at each end, the bending diagram, and the tube cross-section"><figcaption>Free-Body Diagram 2: Bending in One Seat Crossbar</figcaption></figure></div>
     <article class="calc" id="calc4">
   <span class="version">Calculation 4</span>
   <h3>Is the Frame Strong and Stiff Enough Under the Seat?</h3>
