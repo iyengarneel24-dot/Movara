@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Analysis — Movara</title>
+  <meta name="description" content="How the Movara project began, why it was pursued, and the seven stakeholder interviews that shaped the design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Movara <span>/ Portfolio</span></a>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+    <ul>
+      <li><a href="index.html">Innovation</a></li>
+      <li><a href="introduction.html">Introduction</a></li>
+      <li><a href="process.html">Design Process</a></li>
+      <li><a class="active" href="analysis.html">Engineering Analysis</a></li>
+      <li><a href="reflection.html">Reflection</a></li>
+      <li><a href="works-cited.html">Works Cited</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Page 04 — Engineering Analysis</p>
+    <h1>Testing the Design on Paper</h1>
+    <p class="lead">Movara doesn’t have a physical prototype yet, so I tested it with engineering calculations instead. Each calculation starts with its goal in plain words, defines every symbol, and works through the math one step at a time, with each step explained beside it. You don’t need a physics background to follow the main idea of each one.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Results at a Glance</p>
+      <h2>What the Analysis Found</h2>
+      <hr class="rule">
+      <p class="lead">A safety factor tells you how many times stronger something is than it needs to be. Above 2 is a comfortable margin for this kind of device.</p>
+    </div>
+    <div style="margin-top:40px"><div class="table-wrap"><table class="compare"><thead><tr><th>Check</th><th>Result</th><th>Safety factor or limit</th><th>Verdict</th></tr></thead><tbody>
+<tr><th>1. Load on each rail</th><td>Inner rail carries up to 1167 N</td><td>Used in checks 3 and 5</td><td><span class="res pass">Info</span></td></tr>
+<tr><th>2. Tipping into the tub</th><td>Tips with a 147–175 N sideways push at full slide</td><td>Weakest point found</td><td><span class="res test">Needs attention</span></td></tr>
+<tr><th>3. Sliding on a wet floor</th><td>Needs μ ≥ 0.20; wet floors must have 0.42</td><td>SF 2.1</td><td><span class="res pass">Pass</span></td></tr>
+<tr><th>4. Crossbar bending</th><td>76.7 MPa stress, 0.42 mm sag</td><td>SF 2.7</td><td><span class="res pass">Pass</span></td></tr>
+<tr><th>5. Legs and pins</th><td>Pin shear 20.6 MPa, bearing 48.6 MPa</td><td>SF 4.2 or higher</td><td><span class="res pass">Pass</span></td></tr>
+</tbody></table></div></div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Starting Point</p>
+      <h2>Numbers Used in Every Calculation</h2>
+      <hr class="rule">
+      <p class="lead">Where the CAD didn’t give a number, I specified a reasonable value and labelled it, so it’s clear what was measured and what was chosen.</p>
+    </div>
+    <div style="margin-top:40px"><div class="table-wrap"><table class="compare"><thead><tr><th>Value</th><th>Number used</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><th>Rated user mass</th><td>136 kg (300 lb)</td><td>Movara’s target capacity, the same as commercial benches</td></tr>
+<tr><th>Design load</th><td>2 × 1334 N = 2668 N</td><td>Doubling the user’s weight covers sitting down hard (a common, cautious engineering assumption)</td></tr>
+<tr><th>Frame weight</th><td>About 20 kg (196 N)</td><td>Estimate from the bill of materials</td></tr>
+<tr><th>Distance between rails</th><td>0.80 m</td><td>CAD</td></tr>
+<tr><th>Seat position</th><td>0.44 m (start) to 0.70 m (end) from the outer rail</td><td>CAD slide of 26 cm; start position specified</td></tr>
+<tr><th>Seat height</th><td>0.65 to 0.87 m</td><td>CAD</td></tr>
+<tr><th>Frame tube</th><td>50 mm outer diameter, 2 mm wall</td><td>Diameter from CAD; wall thickness specified for this analysis</td></tr>
+<tr><th>Push-button pin</th><td>6 mm diameter</td><td>Specified for this analysis</td></tr>
+</tbody></table></div></div>
+  </div>
+</section>
+
+<section id="fbd">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Free-Body Diagrams</p>
+      <h2>Forces on the Whole Device</h2>
+      <hr class="rule">
+      <p class="lead">A free-body diagram is a simple sketch of an object with an arrow for every force acting on it. Drawing all the forces first makes the calculations much easier to set up.</p>
+    </div>
+    <div class="fbd-slot">
+      <figure class="photo"><img src="assets/photos/fbd-1.jpg" alt="Hand-drawn free-body diagram of the whole Movara device seen from the end of the tub, showing the user’s weight, frame weight, sideways push, floor reactions, friction, and the tipping pivot"><figcaption>Free-Body Diagram 1: Forces on the Whole Device (End View of the Tub)</figcaption></figure></div>
+    <article class="calc" id="calc1">
+  <span class="version">Calculation 1</span>
+  <h3>How the Weight Splits Between the Two Rails</h3>
+  <p class="goal"><b>Goal:</b> Find how much of the user’s weight each rail carries when the seat is slid fully into the tub. The later checks need these numbers.</p>
+  <div class="concept">The device isn’t moving or rotating, so everything balances. Think of a see-saw: a heavy person close to the middle balances a light person far from it, because their torques (force × distance) are equal. Here, the user’s weight is the person, and the two rails are what hold the see-saw up.</div>
+  <h4>What each symbol means</h4>
+  <dl class="vars"><dt>W</dt><dd>The user’s weight, the force of gravity pulling them down (newtons, N)</dd><dt>m</dt><dd>The user’s mass: 136 kg, Movara’s rated capacity (300 lb)</dd><dt>g</dt><dd>Gravitational acceleration: 9.81 m/s²</dd><dt>L</dt><dd>Distance between the two rails: 0.80 m</dd><dt>x</dt><dd>Distance from the outer rail to the centre of the seat: 0.70 m when slid fully in</dd><dt>R<sub>A</sub></dt><dd>How hard the floor pushes up on the inner rail (in the tub)</dd><dt>R<sub>B</sub></dt><dd>How hard the floor pushes up on the outer rail (on the bathroom floor)</dd></dl>
+  <h4>Step by step</h4>
+  <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">W</td><td class="e">=</td><td class="r">m × g</td><td class="w">Weight is mass times gravity.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">136 × 9.81</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">1334 N</td><td class="w">The user pushes down with 1334 N.</td></tr>
+<tr><td class="l">R<sub>A</sub> × L</td><td class="e">=</td><td class="r">W × x</td><td class="w">Torques around the outer rail must cancel, because the frame isn’t rotating. Each torque is a force times its distance from the outer rail.</td></tr>
+<tr><td class="l">R<sub>A</sub></td><td class="e">=</td><td class="r">W × x ÷ L</td><td class="w">Divide both sides by L to get R<sub>A</sub> on its own.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1334 × 0.70 ÷ 0.80</td><td class="w">Put in the numbers.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">1167 N</td><td class="w">The inner rail carries 1167 N.</td></tr>
+<tr><td class="l">R<sub>B</sub></td><td class="e">=</td><td class="r">W − R<sub>A</sub></td><td class="w">The two rails together must hold up the whole weight, so the outer rail carries whatever is left.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1334 − 1167</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">167 N</td><td class="w">The outer rail carries only 167 N.</td></tr>
+</table></div>
+  
+  <div class="result good"><b>Result:</b> with the seat slid fully in, the inner rail in the tub carries about 87% of the user’s weight. At the start of the slide (x = 0.44 m), the split is much more even: 734 N inner, 600 N outer.</div>
+</article>
+    <article class="calc" id="calc2">
+  <span class="version">Calculation 2</span>
+  <h3>Could the Frame Tip Over into the Tub?</h3>
+  <p class="goal"><b>Goal:</b> Find the smallest sideways push that would tip the frame toward the tub, for example when a user leans or pushes off.</p>
+  <div class="concept">If you push a table near its top, it can tip up onto its far legs, which act like a hinge. Movara can do the same around its inner rail. Two things fight over the frame: the weights pressing it down try to keep it level, and the sideways push tries to roll it over the hinge. A force’s turning effect is called <b>torque</b> (engineers also call it a moment). Torque is the force times its distance from the hinge, which is why a push higher up turns the frame more easily, just as a longer wrench turns a bolt more easily.</div>
+  <h4>What each symbol means</h4>
+  <dl class="vars"><dt>A</dt><dd>The hinge (pivot): the inner rail, where the frame would tip</dd><dt>W<sub>u</sub></dt><dd>A light user’s weight: 50 kg × 9.81 = 491 N. Lighter users are the worst case, because less weight holds the frame down</dd><dt>W<sub>f</sub></dt><dd>The frame’s own weight: about 20 kg × 9.81 = 196 N</dd><dt>d<sub>u</sub></dt><dd>Horizontal distance from the user’s weight to the hinge</dd><dt>d<sub>f</sub></dt><dd>Horizontal distance from the frame’s centre to the hinge</dd><dt>H</dt><dd>The sideways push toward the tub (N)</dd><dt>h</dt><dd>How high the push acts: 0.87 m, the seat’s top height (the worst case)</dd><dt>T<sub>hold</sub></dt><dd>Torque holding the frame down (newton-metres, N·m)</dd><dt>T<sub>tip</sub></dt><dd>Torque trying to tip the frame over (N·m)</dd></dl>
+  <h4>Step by step</h4>
+  <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">d<sub>u</sub></td><td class="e">=</td><td class="r">0.80 − 0.70</td><td class="w">The seat is 0.70 m from the outer rail, and the hinge is 0.80 m away.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">0.10 m</td><td class="w">The user sits only 10 cm inside the hinge.</td></tr>
+<tr><td class="l">d<sub>f</sub></td><td class="e">=</td><td class="r">0.80 − 0.40</td><td class="w">The frame’s weight acts halfway between the rails.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">0.40 m</td><td class="w"></td></tr>
+<tr><td class="l">T<sub>hold</sub></td><td class="e">=</td><td class="r">W<sub>u</sub> × d<sub>u</sub> + W<sub>f</sub> × d<sub>f</sub></td><td class="w">Add up the torques from both weights holding the frame down: each is a weight times its distance from the hinge.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">491 × 0.10 + 196 × 0.40</td><td class="w">Put in the numbers.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">49.1 + 78.4</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">127.5 N·m</td><td class="w"></td></tr>
+<tr><td class="l">T<sub>tip</sub></td><td class="e">=</td><td class="r">H × h</td><td class="w">The push’s torque: force times its height above the floor.</td></tr>
+<tr><td class="l">H × h</td><td class="e">=</td><td class="r">T<sub>hold</sub></td><td class="w">The frame starts to tip at the exact moment the two torques are equal.</td></tr>
+<tr><td class="l">H</td><td class="e">=</td><td class="r">T<sub>hold</sub> ÷ h</td><td class="w">Divide both sides by h to get the push on its own.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">127.5 ÷ 0.87</td><td class="w">Put in the numbers.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">147 N</td><td class="w">A push of 147 N tips the frame.</td></tr>
+</table></div>
+  <div class="table-wrap" style="margin-top:20px"><table class="compare"><thead><tr><th>User</th><th>Seat at 65 cm</th><th>Seat at 87 cm</th></tr></thead><tbody>
+<tr><th>50 kg</th><td>196 N</td><td>147 N</td></tr><tr><th>75 kg</th><td>234 N</td><td>175 N</td></tr><tr><th>136 kg</th><td>326 N</td><td>244 N</td></tr></tbody></table></div>
+  <div class="result warn"><b>Result:</b> at the far end of the slide, a sideways push of about <b>147 N</b>, roughly the weight of a 15 kg bag, could tip the frame toward the tub for a 50 kg user (175 N for a 75 kg user). This is the weakest point found in the analysis. It happens because the user ends up only 10 cm inside the inner rail. Stopping the slide a little earlier, or moving the inner rail further into the tub, would raise this limit (see the FMEA below).</div>
+</article>
+    <article class="calc" id="calc3">
+  <span class="version">Calculation 3</span>
+  <h3>Could the Frame Slide on a Wet Floor?</h3>
+  <p class="goal"><b>Goal:</b> Check that the feet grip the floor well enough that the frame won’t skid sideways when the user pushes off to stand up.</p>
+  <div class="concept">Friction is the grip between the feet and the floor. The harder something presses down, the more grip it has: a heavy box is harder to slide than an empty one. How grippy two surfaces are is described by one number, the coefficient of friction (μ). We find the smallest μ Movara needs, then compare it with the grip a wet bathroom floor is required to have.</div>
+  <h4>What each symbol means</h4>
+  <dl class="vars"><dt>μ</dt><dd>“Mu,” the coefficient of friction: a number for how grippy two surfaces are. Close to 0 is like ice; around 1 is very grippy</dd><dt>μ<sub>s</sub></dt><dd>The smallest μ Movara needs so it doesn’t slide</dd><dt>W<sub>u</sub></dt><dd>A typical user’s weight: 75 kg × 9.81 = 736 N</dd><dt>W<sub>f</sub></dt><dd>The frame’s weight: 196 N</dd><dt>N</dt><dd>The normal force: the total force pressing the feet down onto the floor (N)</dd><dt>H</dt><dd>The sideways push when standing up (N)</dd><dt>μ<sub>d</sub></dt><dd>Dynamic coefficient of friction: a measured μ value. The flooring standard ANSI A326.3 requires floors that get walked on when wet to have a wet DCOF of at least 0.42</dd><dt>SF<sub>f</sub></dt><dd>Friction safety factor: how many times more grip is available than needed</dd></dl>
+  <h4>Step by step</h4>
+  <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">N</td><td class="e">=</td><td class="r">W<sub>u</sub> + W<sub>f</sub></td><td class="w">Both the user and the frame press the feet onto the floor, so their weights add.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">736 + 196</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">932 N</td><td class="w"></td></tr>
+<tr><td class="l">H</td><td class="e">=</td><td class="r">0.25 × W<sub>u</sub></td><td class="w">Assumption: pushing off to stand creates a sideways push of a quarter of body weight.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">0.25 × 736</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">184 N</td><td class="w"></td></tr>
+<tr><td class="l">H</td><td class="e">=</td><td class="r">μ × N</td><td class="w">At the moment it would start to slide, the push equals the most grip the floor can give.</td></tr>
+<tr><td class="l">μ<sub>s</sub></td><td class="e">=</td><td class="r">H ÷ N</td><td class="w">Divide both sides by N to get μ on its own.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">184 ÷ 932</td><td class="w">Put in the numbers.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">0.20</td><td class="w">Movara needs a grip of at least 0.20.</td></tr>
+<tr><td class="l">SF<sub>f</sub></td><td class="e">=</td><td class="r">μ<sub>d</sub> ÷ μ<sub>s</sub></td><td class="w">Divide the grip a wet floor must have by the grip Movara needs.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">0.42 ÷ 0.20</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">2.1</td><td class="w">About twice the grip needed.</td></tr>
+</table></div>
+  
+  <div class="result good"><b>Result:</b> on a floor that meets the wet-floor standard, there is about <b>2.1 times</b> more grip than needed, so Movara passes on paper. Two cautions: the standard measures a test pad on tile, not rubber feet on a smooth enamel tub, which can be slipperier, so real testing is still needed. And comparing with Calculation 2, the frame would need about 0.42 × 932 = 391 N to slide but only about 147–175 N to tip, so <b>tipping, not sliding, is the weaker point</b>.</div>
+</article>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Safety Factors</p>
+      <h2>Forces Inside the Frame</h2>
+      <hr class="rule">
+      <p class="lead">The second diagram zooms in on one crossbar under the seat, the part of the frame that bends the most.</p>
+    </div>
+    <div class="fbd-slot">
+      <figure class="photo"><img src="assets/photos/fbd-2.jpg" alt="Hand-drawn free-body diagram of one seat crossbar with the 1334 N seat load at the middle, 667 N leg reactions at each end, the bending diagram, and the tube cross-section"><figcaption>Free-Body Diagram 2: Bending in One Seat Crossbar</figcaption></figure></div>
+    <article class="calc" id="calc4">
+  <span class="version">Calculation 4</span>
+  <h3>Is the Frame Strong and Stiff Enough Under the Seat?</h3>
+  <p class="goal"><b>Goal:</b> Check that the bars under the seat won’t permanently bend when someone sits down hard, and find how much they sag.</p>
+  <div class="concept">When someone sits, the two crossbars under the seat bend very slightly, like a diving board with a person on it. Bending stretches the bottom of the tube and squeezes the top. We calculate how hard the metal is being stretched (the stress) and compare it with the stress that would permanently bend it (the yield strength). That comparison is the safety factor: 2 means the metal could take twice the load before bending for good.</div>
+  <h4>What each symbol means</h4>
+  <dl class="vars"><dt>P</dt><dd>The load on one crossbar: half of the 2668 N design load (twice the user’s weight, to cover sitting down hard)</dd><dt>L</dt><dd>The crossbar’s span between the legs: 0.80 m = 800 mm</dd><dt>M</dt><dd>Bending moment: the bending effect on the bar, largest in the middle (N·mm)</dd><dt>D, d</dt><dd>Outer and inner diameter of the tube: 50 mm and 46 mm</dd><dt>t</dt><dd>Wall thickness of the tube: 2 mm (specified for this analysis)</dd><dt>π</dt><dd>Pi, about 3.1416</dd><dt>I</dt><dd>Second moment of area: how well the tube’s shape resists bending (mm⁴). A wider tube resists much better</dd><dt>c</dt><dd>Distance from the centre of the tube to its outer surface: 25 mm</dd><dt>σ</dt><dd>“Sigma,” bending stress: force per area inside the metal (megapascals, MPa = N/mm²)</dd><dt>σ<sub>y</sub></dt><dd>Yield strength: the stress at which the metal permanently bends (205 MPa for 316 stainless steel)</dd><dt>SF</dt><dd>Safety factor</dd><dt>E</dt><dd>Young’s modulus: the metal’s stiffness (193,000 MPa for stainless steel)</dd><dt>δ</dt><dd>“Delta,” how far the bar sags in the middle (mm)</dd></dl>
+  <h4>Step by step</h4>
+  <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">P</td><td class="e">=</td><td class="r">2668 ÷ 2</td><td class="w">Two crossbars share the load.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">1334 N</td><td class="w"></td></tr>
+<tr><td class="l">M</td><td class="e">=</td><td class="r">P × L ÷ 4</td><td class="w">Standard result for a load at the middle of a bar supported at both ends.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1334 × 800 ÷ 4</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">266,800 N·mm</td><td class="w"></td></tr>
+<tr><td class="l">I</td><td class="e">=</td><td class="r">π × (D⁴ − d⁴) ÷ 64</td><td class="w">Formula for a hollow round tube.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">π × (50⁴ − 46⁴) ÷ 64</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">87,010 mm⁴</td><td class="w"></td></tr>
+<tr><td class="l">σ</td><td class="e">=</td><td class="r">M × c ÷ I</td><td class="w">Bending stress is largest at the outer surface of the tube.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">266,800 × 25 ÷ 87,010</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">76.7 MPa</td><td class="w"></td></tr>
+<tr><td class="l">SF</td><td class="e">=</td><td class="r">σ<sub>y</sub> ÷ σ</td><td class="w">Compare the stress that would bend the metal for good with the stress it actually feels.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">205 ÷ 76.7</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">2.7</td><td class="w"></td></tr>
+<tr><td class="l">δ</td><td class="e">=</td><td class="r">P × L³ ÷ (48 × E × I)</td><td class="w">Sag for normal sitting (P = 667 N, no doubling): the standard formula for a centred load.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">667 × 800³ ÷ (48 × 193,000 × 87,010)</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">0.42 mm</td><td class="w">Less than half a millimetre.</td></tr>
+</table></div>
+  <div class="table-wrap" style="margin-top:20px"><table class="compare"><thead><tr><th>Material</th><th>Yield strength</th><th>Safety factor</th><th>Sag, normal sitting</th></tr></thead><tbody>
+<tr><th>316 stainless steel</th><td>205 MPa</td><td>2.7</td><td>0.42 mm</td></tr>
+<tr><th>304 stainless steel</th><td>215 MPa</td><td>2.8</td><td>0.42 mm</td></tr>
+<tr><th>6061-T6 aluminum</th><td>276 MPa</td><td>3.6</td><td>1.19 mm</td></tr></tbody></table></div>
+  <div class="result good"><b>Result:</b> the stainless steel crossbar has a safety factor of <b>2.7</b> even when someone sits down hard (the doubled load), and sags only <b>0.42 mm</b> during normal sitting. Aluminum would be stronger on paper but sag almost three times as much, which is why stainless steel was chosen (see the material selection).</div>
+</article>
+    <article class="calc" id="calc5">
+  <span class="version">Calculation 5</span>
+  <h3>Are the Legs and Push-Button Pins Strong Enough?</h3>
+  <p class="goal"><b>Goal:</b> Check the three ways a leg could fail: being crushed, bowing sideways (buckling), or the small push-button pin that sets its height snapping.</p>
+  <div class="concept">Each leg is a tube standing upright. It can fail by being squashed, by bowing out sideways like a drinking straw pushed from both ends, or at the push-button pin, the small metal pin that pokes through holes in the tube to lock its height, like on a crutch. The pin is the most likely weak point, because a small piece of metal carries the whole leg load.</div>
+  <figure style="margin:26px 0 0">
+    <svg viewBox="0 0 900 340" width="100%" role="img" aria-label="Three ways a leg can fail: crushing, buckling, and pin shear">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9z" fill="#c2410c"/></marker></defs>
+      <g stroke="#11135a" fill="none">
+        <rect x="130" y="62" width="40" height="166" stroke-width="3"/>
+        <path d="M150 62 v166" stroke-width="1" stroke-dasharray="3 4" opacity=".35"/>
+        <path d="M450 62 v166" stroke-width="1.5" stroke-dasharray="5 5" opacity=".35"/>
+        <path d="M440 62 Q398 145 440 228" stroke-width="3"/>
+        <path d="M460 62 Q418 145 460 228" stroke-width="3"/>
+        <path d="M725 100 v140 M775 100 v140" stroke-width="3"/>
+        <path d="M732 40 v160 M768 40 v160" stroke-width="2"/>
+      </g>
+      <rect x="712" y="140" width="76" height="10" rx="3" fill="#11135a"/>
+      <path d="M728 128 v34 M772 128 v34" stroke="#b42318" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <g stroke="#c2410c" stroke-width="2.5">
+        <line x1="150" y1="14" x2="150" y2="56" marker-end="url(#ah)"/><line x1="150" y1="276" x2="150" y2="234" marker-end="url(#ah)"/>
+        <line x1="450" y1="14" x2="450" y2="56" marker-end="url(#ah)"/><line x1="450" y1="276" x2="450" y2="234" marker-end="url(#ah)"/>
+        <line x1="750" y1="0" x2="750" y2="34" marker-end="url(#ah)"/><line x1="750" y1="286" x2="750" y2="246" marker-end="url(#ah)"/>
+      </g>
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <text x="150" y="306" font-size="17" font-weight="700" fill="#11135a">1. Crushing</text>
+        <text x="150" y="328" font-size="14" fill="#6b72a8">The tube is squashed</text>
+        <text x="450" y="306" font-size="17" font-weight="700" fill="#11135a">2. Buckling</text>
+        <text x="450" y="328" font-size="14" fill="#6b72a8">The tube bows out sideways</text>
+        <text x="750" y="306" font-size="17" font-weight="700" fill="#11135a">3. Pin shear</text>
+        <text x="750" y="328" font-size="14" fill="#6b72a8">The pin is sliced at both walls (red)</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="grid-3" style="margin-top:18px">
+    <div class="concept" style="margin-top:0"><b>1. Crushing.</b> The weight presses straight down the leg, trying to squash the metal. What matters is how much force each square millimetre of metal carries: force divided by the area of the tube’s ring of metal.</div>
+    <div class="concept" style="margin-top:0"><b>2. Buckling.</b> Push the ends of a drinking straw together and it suddenly bows out sideways, long before the plastic is crushed. Long, thin legs can fail this way. Euler’s formula gives the force at which it would happen.</div>
+    <div class="concept" style="margin-top:0"><b>3. Pin shear.</b> The height-adjusting leg slides inside the outer tube and rests on a small pin through both. The whole leg load tries to slice the pin where it crosses each wall, like scissors cutting it in two places. The pin can also crush the edge of its hole (bearing).</div>
+  </div>
+  <h4>What each symbol means</h4>
+  <dl class="vars"><dt>F<sub>leg</sub></dt><dd>Force on the busiest leg: an inner leg with the seat slid fully in (N)</dd><dt>A</dt><dd>Area of metal in the tube’s cross-section (mm²)</dd><dt>σ<sub>c</sub></dt><dd>Compressive (squashing) stress in the leg (MPa)</dd><dt>P<sub>cr</sub></dt><dd>Critical buckling load: the force at which the leg would bow out (N)</dd><dt>K</dt><dd>Effective length factor: 2 for a leg held at the bottom and free at the top (the cautious choice)</dd><dt>L<sub>leg</sub></dt><dd>Leg length: 550 mm</dd><dt>d<sub>p</sub></dt><dd>Pin diameter: 6 mm (specified for this analysis)</dd><dt>A<sub>s</sub></dt><dd>Shear area: the pin’s cross-section where it could be cut, counted twice because it passes through both walls of the tube</dd><dt>τ</dt><dd>“Tau,” shear stress: the stress trying to slice the pin (MPa)</dd><dt>τ<sub>y</sub></dt><dd>Shear yield strength: about 0.58 × 205 = 119 MPa for 316 stainless steel</dd><dt>σ<sub>b</sub></dt><dd>Bearing stress: how hard the pin presses into the edge of the hole in the tube wall (MPa)</dd></dl>
+  <h4>Step by step</h4>
+  <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">F<sub>leg</sub></td><td class="e">=</td><td class="r">2668 × (0.70 ÷ 0.80) ÷ 2</td><td class="w">Design load × the inner rail’s share (from Calculation 1) ÷ the two legs on that rail.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">1167 N</td><td class="w"></td></tr>
+<tr><td class="l">A</td><td class="e">=</td><td class="r">π × (D² − d²) ÷ 4</td><td class="w">Area of the ring of metal in the tube.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">π × (50² − 46²) ÷ 4</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">301.6 mm²</td><td class="w"></td></tr>
+<tr><td class="l">σ<sub>c</sub></td><td class="e">=</td><td class="r">F<sub>leg</sub> ÷ A</td><td class="w">Squashing stress is force divided by area.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1167 ÷ 301.6</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">3.9 MPa</td><td class="w">Far below the 205 MPa yield strength (safety factor about 53).</td></tr>
+<tr><td class="l">P<sub>cr</sub></td><td class="e">=</td><td class="r">π² × E × I ÷ (K × L<sub>leg</sub>)²</td><td class="w">Euler’s buckling formula: the load at which a column bows out.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">π² × 193,000 × 87,010 ÷ (2 × 550)²</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">137,000 N</td><td class="w">About 117 times the actual leg load, so buckling is not a risk.</td></tr>
+<tr><td class="l">A<sub>s</sub></td><td class="e">=</td><td class="r">2 × π × d<sub>p</sub>² ÷ 4</td><td class="w">The pin would have to be cut in two places.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">2 × π × 6² ÷ 4</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">56.5 mm²</td><td class="w"></td></tr>
+<tr><td class="l">τ</td><td class="e">=</td><td class="r">F<sub>leg</sub> ÷ A<sub>s</sub></td><td class="w">Shear stress is force divided by the area being sliced.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1167 ÷ 56.5</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">20.6 MPa</td><td class="w"></td></tr>
+<tr><td class="l">SF</td><td class="e">=</td><td class="r">τ<sub>y</sub> ÷ τ</td><td class="w">Compare the pin’s shear strength with the stress it feels.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">119 ÷ 20.6</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">5.8</td><td class="w"></td></tr>
+<tr><td class="l">σ<sub>b</sub></td><td class="e">=</td><td class="r">F<sub>leg</sub> ÷ (2 × d<sub>p</sub> × t)</td><td class="w">The pin presses on two holes, each 6 mm wide and 2 mm thick.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1167 ÷ (2 × 6 × 2)</td><td class="w"></td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">48.6 MPa</td><td class="w">Safety factor 205 ÷ 48.6 = 4.2.</td></tr>
+</table></div>
+  
+  <div class="result good"><b>Result:</b> the legs themselves are very safe (safety factors of about 53 for squashing and 117 for buckling). The push-button pin is the weakest part of the leg, but it still has a safety factor of <b>5.8</b> against snapping and <b>4.2</b> against crushing the edge of its hole.</div>
+</article>
+  </div>
+</section>
+
+<section id="materials">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Material Selection</p>
+      <h2>Choosing the Right Materials</h2>
+      <hr class="rule">
+      <p class="lead">One way Movara stands apart from existing products is higher-quality materials that feel sturdy and reliable. To choose them fairly, I scored each option from 1 (poor) to 5 (excellent) on five criteria and weighted each criterion by how much it matters in a wet bathroom.</p>
+    </div>
+    <h3 style="margin-top:50px">Frame Material Selection Matrix</h3>
+    <p class="note" style="margin-top:6px">Weights: corrosion resistance matters most (constant water and cleaning chemicals), then strength and stiffness, then how solid the frame feels, then cost and weight. The weights add up to 100%.</p>
+    <div style="margin-top:18px"><div class="table-wrap"><table class="compare">
+<thead><tr><th>Material</th><th>Corrosion resistance (30%)</th><th>Strength + stiffness (25%)</th><th>Quality / feel (20%)</th><th>Weight (10%)</th><th>Cost (15%)</th><th>Weighted total</th></tr></thead>
+<tbody>
+<tr><th class="mv">316 stainless steel ✓</th><td class="mv">5</td><td class="mv">5</td><td class="mv">5</td><td class="mv">2</td><td class="mv">2</td><td class="mv"><b>4.25</b></td></tr>
+<tr><th>304 stainless steel</th><td>4</td><td>5</td><td>5</td><td>2</td><td>3</td><td>4.10</td></tr>
+<tr><th>6061-T6 anodized aluminum</th><td>4</td><td>3</td><td>3</td><td>5</td><td>4</td><td>3.65</td></tr>
+<tr><th>Powder-coated carbon steel</th><td>2</td><td>5</td><td>4</td><td>2</td><td>5</td><td>3.60</td></tr>
+</tbody></table></div></div>
+    <article class="calc">
+      <span class="version">How the total works</span>
+      <h3>Weighted Total for 316 Stainless Steel</h3>
+      <p class="goal"><b>Goal:</b> turn five separate scores into one number, so the options can be compared fairly.</p>
+      <h4>Step by step</h4>
+      <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">Total</td><td class="e">=</td><td class="r">Σ (score × weight)</td><td class="w">Multiply each score by how much that criterion matters, then add them all up. Σ (“sigma”) means “add up.”</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">(5 × 0.30) + (5 × 0.25) + (5 × 0.20) + (2 × 0.10) + (2 × 0.15)</td><td class="w">The scores for 316 stainless steel, each multiplied by its criterion’s weight.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">1.50 + 1.25 + 1.00 + 0.20 + 0.30</td><td class="w">Each criterion’s contribution.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">4.25</td><td class="w">Out of a possible 5.</td></tr>
+</table></div>
+      <div class="result good"><b>Result:</b> 316 stainless steel scores highest (4.25). It beats 304 stainless on corrosion because the molybdenum it contains resists the chlorides in tap water and cleaners. Aluminum is lighter, but it bends almost three times as much under the same load (Calculation 4), so it feels less solid. Powder coating on carbon steel can chip, and the steel underneath then rusts.</div>
+    </article>
+    <h3 style="margin-top:60px">Other Components</h3>
+    <div style="margin-top:18px"><div class="table-wrap"><table class="compare"><thead><tr><th>Component</th><th>Options compared</th><th>Best choice</th><th>Why</th></tr></thead><tbody>
+<tr><th>Rails</th><td>316 stainless, anodized 6061-T6 aluminum, PVC</td><td class="mv">Anodized aluminum</td><td>Long parts, so weight matters; extrusions are precise for smooth carriages; marine anodizing resists water</td></tr>
+<tr><th>Non-slip feet</th><td>Hard plastic, EPDM rubber, silicone rubber</td><td class="mv">Silicone rubber</td><td>High grip on wet, smooth surfaces; won’t mark the tub; holds up to hot water</td></tr>
+<tr><th>Seat shell</th><td>HDPE, ABS, polypropylene</td><td class="mv">Polypropylene</td><td>Tough, resists cleaning chemicals, easy to mould with drain holes</td></tr>
+<tr><th>Seat cushion</th><td>Open-cell foam, closed-cell foam, gel</td><td class="mv">Closed-cell foam in a waterproof cover</td><td>Open-cell foam soaks up water and grows mould; closed-cell foam doesn’t</td></tr>
+<tr><th>Slide bushings</th><td>Bronze, nylon, acetal (POM)</td><td class="mv">Acetal</td><td>Self-lubricating and absorbs almost no water (nylon swells), so the slide stays smooth</td></tr>
+<tr><th>Pins and fasteners</th><td>Zinc-plated steel, 304, 316 stainless</td><td class="mv">316 stainless</td><td>Matching the frame metal prevents galvanic corrosion, where two different metals corrode each other</td></tr>
+</tbody></table></div></div>
+  </div>
+</section>
+
+<section class="tint" id="fmea">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">FMEA</p>
+      <h2>Failure Mode and Effects Analysis</h2>
+      <hr class="rule">
+      <p class="lead">FMEA stands for <b>Failure Mode and Effects Analysis</b>. It is a structured way to ask, part by part: how could this fail, what would happen to the user if it did, and how likely is it? Engineers use it to decide which risks to fix first.</p>
+    </div>
+    <div class="grid-2" style="margin-top:44px">
+      <article class="card"><h3>How each failure is scored</h3><p>Every failure gets three scores from 1 to 10. <b>Severity (S)</b> is how bad the effect would be. <b>Occurrence (O)</b> is how likely it is to happen. <b>Detection (D)</b> is how likely it is to go <i>unnoticed</i> before it causes harm, so a higher score is worse.</p></article>
+      <article class="card"><h3>Risk Priority Number (RPN)</h3><p>The three scores are multiplied to give one number from 1 to 1000. It isn’t an exact measurement; it ranks the risks so the most important ones are fixed first. After a design response, the failure is scored again to show the risk going down.</p></article>
+    </div>
+    <div style="margin-top:30px"><div class="table-wrap"><table class="compare"><thead><tr><th>Score</th><th>S: Severity (how bad?)</th><th>O: Occurrence (how likely?)</th><th>D: Detection (how likely to go unnoticed?)</th></tr></thead><tbody>
+<tr><th>1–3</th><td>Minor discomfort</td><td>Rare</td><td>Obvious before it causes harm</td></tr>
+<tr><th>4–6</th><td>Minor injury or the device stops working</td><td>Occasional</td><td>Might be noticed</td></tr>
+<tr><th>7–8</th><td>Injury likely</td><td>Frequent</td><td>Hard to notice</td></tr>
+<tr><th>9–10</th><td>Serious injury, such as a fall</td><td>Almost certain</td><td>Impossible to notice in advance</td></tr>
+</tbody></table></div></div>
+    <article class="calc">
+      <span class="version">Example</span>
+      <h3>Calculating an RPN</h3>
+      <div class="algebra-wrap"><table class="algebra">
+<tr><td class="l">RPN</td><td class="e">=</td><td class="r">S × O × D</td><td class="w">Multiply the three scores.</td></tr>
+<tr><td class="l"></td><td class="e">=</td><td class="r">10 × 4 × 6</td><td class="w">Example: the frame tipping into the tub.</td></tr>
+<tr class="final"><td class="l"></td><td class="e">=</td><td class="r">240</td><td class="w">The highest risk in the table, so it is fixed first.</td></tr>
+</table></div>
+    </article>
+    <h3 style="margin-top:60px">Movara FMEA</h3>
+    <p class="note" style="margin-top:6px">Scores are my engineering judgment, informed by the calculations above and my interviews, not measured data.</p>
+    <div style="margin-top:18px"><div class="table-wrap"><table class="compare"><thead><tr><th>Part</th><th>Failure mode</th><th>Effect on user</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Design response</th><th>New RPN</th></tr></thead><tbody><tr><th>Frame</th><td>Tips toward the tub at full slide</td><td>User falls into the tub</td><td>User sits only 10 cm inside the inner rail; a 147 N sideways push can tip it (Calculation 2)</td><td>10</td><td>4</td><td>6</td><td><b>240</b></td><td>End stop on the lateral slide at 60 cm, keeping the user 20 cm inside the rail</td><td><b>120</b></td></tr><tr><th>Feet</th><td>Frame slides on a wet tub floor</td><td>Seat shifts during a transfer</td><td>Smooth enamel and soap film lower the grip</td><td>9</td><td>4</td><td>6</td><td><b>216</b></td><td>Silicone feet, plus setup instructions to place the inner rail on a textured bath mat</td><td><b>108</b></td></tr><tr><th>Seat swivel</th><td>Turns while the user is sitting down or standing up</td><td>Loss of balance</td><td>90° lock not engaged</td><td>7</td><td>4</td><td>4</td><td><b>112</b></td><td>Spring detent that re-engages automatically at every 90°</td><td><b>56</b></td></tr><tr><th>Air spring</th><td>Loses pressure</td><td>Seat lowers faster and gives no lift help</td><td>Seal wear over time</td><td>7</td><td>3</td><td>5</td><td><b>105</b></td><td>Damper still limits the speed; pressure check in a maintenance schedule</td><td><b>63</b></td></tr><tr><th>Rail brake</th><td>Releases unexpectedly</td><td>Frame rolls during a transfer</td><td>Lever bumped, or spring fatigue</td><td>8</td><td>3</td><td>4</td><td><b>96</b></td><td>Squeeze-to-release lever that re-locks the moment it is let go</td><td><b>64</b></td></tr><tr><th>Leg pin</th><td>Not fully seated in its hole</td><td>Leg collapses and the seat drops</td><td>Button pressed but pin misaligned</td><td>9</td><td>3</td><td>3</td><td><b>81</b></td><td>Button sits flush only when locked, giving a visible check</td><td><b>36</b></td></tr><tr><th>Lateral slide</th><td>Fingers caught in the guide</td><td>Pinch injury</td><td>Hand resting on the guide while sliding</td><td>5</td><td>4</td><td>3</td><td><b>60</b></td><td>Covers over the slide guides</td><td><b>30</b></td></tr><tr><th>Outer rail</th><td>User trips over it</td><td>Fall outside the tub</td><td>Rail sits on the bathroom floor</td><td>7</td><td>4</td><td>2</td><td><b>56</b></td><td>Low, bevelled rail ends in a contrasting colour</td><td><b>42</b></td></tr><tr><th>Frame and fasteners</th><td>Corrosion</td><td>Weakened joints</td><td>Water, cleaners, and mixed metals</td><td>6</td><td>2</td><td>3</td><td><b>36</b></td><td>All 316 stainless hardware and drain holes</td><td><b>18</b></td></tr></tbody></table></div></div>
+    <p class="callout">The two highest risks, tipping and sliding, come straight from Calculations 2 and 3. That is the point of doing the analyses together: each one shows where the next one should look.</p>
+  </div>
+</section>
+
+<!-- ============ ERGONOMIC ANALYSIS ============ -->
+<section id="ergonomics">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Ergonomic Analysis</p>
+      <h2>Does Movara Fit the People Using It?</h2>
+      <hr class="rule">
+      <p class="lead">Each check compares a dimension of the design with the body dimensions or abilities of older adults. Device dimensions come from the CAD; the rim height and width come from my family’s tub.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Check</th><th>What the user needs</th><th>Movara</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><th>Feet on the floor while seated</th><td>Popliteal height (floor to the back of the knee) of older adults is about 35–46 cm, 5th to 95th percentile. A seat at or near that height lets feet rest flat.</td><td>Seat height 65–87 cm, so most users’ feet will not reach the floor. A fold-down footrest on the outer side would give them a surface to rest and push from.</td><td><span class="res test">Improve</span></td></tr>
+          <tr><th>Effort to stand up</th><td>Between normal and high seat heights (40 to 60 cm), raising the seat lowers the peak load on the hips and knees when standing up.</td><td>A high seat plus the air spring’s lift should make standing easier, but only if the feet are supported to push from.</td><td><span class="res test">Needs testing</span></td></tr>
+          <tr><th>Lateral transfer over the rim</th><td>Hips must end clearly over the tub interior: at least 10 cm past the inner edge of the rim.</td><td>26 cm of slide carries the seat centre 13.4 cm past the inner edge (start position specified at 5 cm outside the tub wall).</td><td><span class="res pass">Pass</span></td></tr>
+          <tr><th>Reaching taps and showerhead</th><td>Reach soap, taps, and the showerhead without leaning outside the base.</td><td>88 cm of travel along a 156 cm tub, plus 180° of usable rotation, brings the user to each fixture instead of the user reaching.</td><td><span class="res pass">Pass</span></td></tr>
+          <tr><th>Leaning while slid fully in</th><td>The user’s centre of mass should stay well inside the support base when they lean.</td><td>At full slide the seat centre is only 10 cm inside the inner rail. A sideways push of about 150–175 N at the top seat height could tip the frame toward the tub (see free-body analysis).</td><td><span class="res test">Needs attention</span></td></tr>
+          <tr><th>Operating the controls</th><td>Users with arthritis have reduced grip strength and find pinching and twisting difficult.</td><td>Brakes release with a whole-hand squeeze lever rather than a knob or pinch catch. Lever force has not been measured.</td><td><span class="res test">Needs testing</span></td></tr>
+          <tr><th>Caregiver access</th><td>A caregiver needs room to reach the user’s back and hard-to-reach areas.</td><td>Open sides and back; rotation lets the user turn to face the caregiver.</td><td><span class="res pass">Pass</span></td></tr>
+          <tr><th>Space beside the tub</th><td>The outer rail needs clear, level floor along the tub.</td><td>About 150 cm of clear bathroom floor is needed. Many bathrooms, including mine, have a toilet or vanity beside the tub.</td><td><span class="res test">Limitation</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><b>Overall:</b> Movara passes most checks. The main improvement is foot support: because the frame has to clear the tub rim, the seat sits higher than a normal chair. A higher seat makes standing up easier, and a fold-down footrest would give users a stable place for their feet.</p>
+    <p class="note">Sources: popliteal height from Podrekar Loredan and Zerbo Šporin’s anthropometric study of older adults; seat height and sit-to-stand effort from Yoshioka et al. (2014). Full references on the <a href="works-cited.html">Works Cited</a> page.</p>
+  </div>
+</section>
+
+<!-- ============ BILL OF MATERIALS ============ -->
+<section class="tint" id="bom">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Bill of Materials</p>
+      <h2>What It Would Take to Build</h2>
+      <hr class="rule">
+      <p class="lead">Every part needed to build one Movara, with the material chosen in the material selection above. Costs are estimates in Canadian dollars from typical retail prices for single units, not supplier quotes.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Part</th><th>Material / specification</th><th class="num">Qty</th><th class="num">Unit cost</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><th>Frame tubing</th><td>316 stainless steel, Ø50 × 2 mm</td><td class="num">5 m</td><td class="num">$45 / m</td><td class="num">$225</td></tr>
+          <tr><th>Push-button leg sections with spring pins</th><td>316 stainless steel</td><td class="num">4</td><td class="num">$20</td><td class="num">$80</td></tr>
+          <tr><th>Longitudinal rails, 150 cm</th><td>Anodized 6061-T6 aluminum extrusion</td><td class="num">2</td><td class="num">$55</td><td class="num">$110</td></tr>
+          <tr><th>Rail carriages</th><td>Sealed stainless rollers</td><td class="num">4</td><td class="num">$25</td><td class="num">$100</td></tr>
+          <tr><th>Non-slip feet</th><td>High-friction silicone rubber</td><td class="num">8</td><td class="num">$4</td><td class="num">$32</td></tr>
+          <tr><th>Default-locked rail brake</th><td>Spring detent pin + squeeze lever</td><td class="num">1 set</td><td class="num">$40</td><td class="num">$40</td></tr>
+          <tr><th>Lateral slide guides</th><td>Acetal (POM) bushings on stainless rods</td><td class="num">2</td><td class="num">$35</td><td class="num">$70</td></tr>
+          <tr><th>Lateral slide lock</th><td>316 stainless spring pin</td><td class="num">1</td><td class="num">$15</td><td class="num">$15</td></tr>
+          <tr><th>Seat platform</th><td>316 stainless plate</td><td class="num">1</td><td class="num">$40</td><td class="num">$40</td></tr>
+          <tr><th>Swivel turntable with 90° detent lock</th><td>Stainless bearing</td><td class="num">1</td><td class="num">$35</td><td class="num">$35</td></tr>
+          <tr><th>Adjustable air spring</th><td>Stainless body</td><td class="num">1</td><td class="num">$60</td><td class="num">$60</td></tr>
+          <tr><th>Hydraulic damper</th><td>Off-the-shelf, sealed</td><td class="num">1</td><td class="num">$40</td><td class="num">$40</td></tr>
+          <tr><th>Seat with backrest and drain holes</th><td>Moulded polypropylene</td><td class="num">1</td><td class="num">$60</td><td class="num">$60</td></tr>
+          <tr><th>Seat cushion</th><td>Closed-cell foam, waterproof cover</td><td class="num">1</td><td class="num">$30</td><td class="num">$30</td></tr>
+          <tr><th>Armrest</th><td>316 stainless tube</td><td class="num">1</td><td class="num">$25</td><td class="num">$25</td></tr>
+          <tr><th>End-stop pads</th><td>Rubber</td><td class="num">4</td><td class="num">$3</td><td class="num">$12</td></tr>
+          <tr><th>Fasteners and pins</th><td>316 stainless steel</td><td class="num">1 lot</td><td class="num">$30</td><td class="num">$30</td></tr>
+        </tbody>
+        <tfoot><tr><th>Estimated total</th><td></td><td></td><td></td><td class="num">$1,004</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="callout">About $1,000 for a single prototype, which is more than standard transfer benches ($52–104) and most powered bath lifts ($436–688). A first prototype costs more because each part is bought one at a time, and Movara uses stainless steel throughout for strength and reliability.</p>
+    <article class="card" style="margin-top:24px"><h3>How I Plan to Bring the Cost Down</h3><ul>
+      <li><b>Prototype in cheaper materials first.</b> Build early test versions with 3D-printed and aluminum parts to prove the mechanisms work before paying for stainless steel.</li>
+      <li><b>Share one release for every lock.</b> A single squeeze lever that releases the rail, slide, and swivel locks together would replace several separate mechanisms.</li>
+      <li><b>Combine parts.</b> Moulding the seat platform and seat as one polymer piece removes a stainless plate and its fasteners.</li>
+      <li><b>Design for standard sizes.</b> Using off-the-shelf rail lengths and gas springs, and buying in volume for later prototypes, cuts the price of each part.</li>
+    </ul></article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><a class="brand" href="index.html">Movara</a><br>A Senior Mobility Engineering Project by Neel Iyengar</div>
+      <ul>
+        <li><a href="index.html">Innovation</a></li>
+        <li><a href="introduction.html">Introduction</a></li>
+        <li><a href="process.html">Design Process</a></li>
+        <li><a href="analysis.html">Engineering Analysis</a></li>
+        <li><a href="reflection.html">Reflection</a></li>
+        <li><a href="works-cited.html">Works Cited</a></li>
+      </ul>
+    </div>
+    <div class="bottom">
+      <span>Developed as an engineering portfolio for university admissions.</span>
+      <span>© 2026 Neel Iyengar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
