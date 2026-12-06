@@ -343,3 +343,15 @@ table.algebra { border-collapse: collapse; width: 100%; min-width: 640px; }
 .result b { color: inherit; }
 .concept { background: var(--tint); border-radius: 12px; padding: 16px 20px; font-size: 15px; margin-top: 18px; }
 .fbd-slot { margin-top: 30px; }
+
+/* ---------- five testimonial cards with photo circles ---------- */
+.quotes-5 { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.quotes-5 .quote-card { flex: 0 1 calc((100% - 44px) / 3); min-width: 260px; }
+.avatar-lg { width: 72px; height: 72px; overflow: hidden; color: var(--navy); }
+.avatar-lg svg { width: 34px; height: 34px; }
+.avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- comparison table image row ---------- */
+.compare .img-row td { padding: 12px; }
+.compare .img-row img { width: 100%; height: 190px; object-fit: cover; border-radius: 10px; display: block; }
+.compare .img-row .img-tag { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; }
